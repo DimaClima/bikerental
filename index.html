@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BikeRental&amp;Delivery</title>
+<meta name="claude:search" content="Prototype website for a bike rental and delivery business on the Costa Blanca, with a looping beach video, bike cards with daily prices and a three-step booking form that calculates the total. Includes a repair request form and a language switch between Spanish, English and Russian. Bright white page with a red cartoon cat on a bicycle as the logo.">
+<meta name="description" content="Alquiler de bicicletas, e-bikes y patinetes en Guardamar del Segura, Alicante y Benidorm. Entrega gratis en tu hotel desde 2 bicis, casco y candado incluidos. Taller de reparación en Guardamar.">
+<meta property="og:type" content="website"><meta property="og:title" content="BikeRental&amp;Delivery — alquiler de bicicletas en Guardamar, Alicante y Benidorm"><meta property="og:description" content="Desde 25 €/día. Entrega gratis desde 2 bicis. Reserva en 1 minuto."><meta property="og:image" content="poster-d.jpg"><meta property="og:locale" content="es_ES"><meta property="og:locale:alternate" content="en_GB"><meta property="og:locale:alternate" content="ru_RU">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BicycleStore","name":"BikeRental&Delivery","image":"poster-d.jpg","telephone":"+34 685 84 77 22","priceRange":"€€","address":{"@type":"PostalAddress","streetAddress":"Calle Molivent 5","postalCode":"03140","addressLocality":"Guardamar del Segura","addressRegion":"Alicante","addressCountry":"ES"},"areaServed":["Guardamar del Segura","Alicante","Benidorm"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"160"},"makesOffer":[{"@type":"Offer","name":"City Bike","price":"25","priceCurrency":"EUR"},{"@type":"Offer","name":"E-Bike","price":"35","priceCurrency":"EUR"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sunny, friendly, fast — a holiday rental you book in a minute
+   IDEA: the red cat on a bike rides through every screen; the beach video is the shop window
+   PICTURE: full-screen looping video of riders on the Guardamar promenade
+   COLOUR and TYPE: warm white, ink, the cat's red; Manrope (Cyrillic) 800 titles
+   LAYOUT: city tabs with live video (active one large, others peek as tabs), bike cards, 3 steps, workshop band, FAQ; booking and repair as own screens */
+:root{color-scheme:light dark;--bg:light-dark(#FFFDF8,#141210);--card:light-dark(#fff,#1E1B18);--ink:light-dark(#151515,#F4EFE6);--mut:light-dark(#5A544B,#B8B0A3);--line:light-dark(#EEE7DA,#33302B);--soft:light-dark(#F3EEE4,#26231F);--red:#C8261B;--red2:#A81F16;--green:#1F7A44;--dark:#151515}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0;letter-spacing:-.5px}
+a{color:var(--red)}button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:800;font-size:16px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--red2)}.btn:focus-visible,.pill:focus-visible,.q button:focus-visible{outline:3px solid #2B7BD6;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:#FFE9A8;color:#3B2F00;text-align:center;font-size:14px;font-weight:700;padding:7px 12px}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;padding-block:8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:800;font-size:18px}
+.brand img{width:48px;height:48px;object-fit:contain}.brand b{color:var(--red)}
+.cat{animation:ride 2.4s ease-in-out infinite}@keyframes ride{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(-2deg)}}
+.nav{display:flex;gap:22px;margin-left:auto;font-weight:700}.nav a{color:var(--ink);text-decoration:none}.nav a:hover{color:var(--red)}
+.lang{display:flex;gap:2px}.lang button{border:0;background:none;padding:8px 9px;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer;color:var(--mut)}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.wa{display:inline-flex;align-items:center;gap:6px;color:var(--green);font-weight:800;text-decoration:none;border:2px solid var(--green);border-radius:999px;padding:8px 14px}
+@media(max-width:860px){.nav,.top .wa,.top .btn{display:none}.lang{margin-left:auto}.top .wrap{flex-wrap:nowrap;gap:8px}.brand{font-size:15px}.brand img{width:40px;height:40px}.lang button{padding:8px 7px}}
+</style>
+<div class="demo" data-i="demo">Versión de prueba · las reservas no se envían de verdad</div>
+<header class="top"><div class="wrap">
+<a class="brand" href="#inicio"><img class="cat" src="logo-cat.webp" alt=""><span>BikeRental<b>&amp;</b>Delivery</span></a>
+<nav class="nav" aria-label="Menu"><a href="#reservar-guardamar" data-i="nRent">Alquilar</a><a href="#taller" data-i="nShop">Taller</a><a href="#inicio-faq" data-i="nFaq">Preguntas</a></nav>
+<div class="lang" role="group" aria-label="Idioma"><button data-l="es">ES</button><button data-l="en">EN</button><button data-l="ru">RU</button></div>
+<a class="wa" href="https://wa.me/34685847722">WhatsApp</a>
+<a class="btn" href="#reservar-guardamar" data-i="book">Reservar</a>
+</div></header>
+
+<main id="v-home">
+<style>
+.deck{position:relative;margin:6px;height:var(--dh);--tab:72px;--g:8px}
+#deckH{--dh:min(88vh,780px)}#deckB{--dh:min(64vh,580px)}
+.vw{position:absolute;inset:0;background:#3a3028 center/cover;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%;border-radius:20px}
+.vw video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.vw::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.5) 80%,rgba(0,0,0,.15))}
+.ov{position:absolute;left:0;right:0;bottom:calc(var(--tab) + 10px);z-index:2;padding:0 max(4vw,16px);color:#fff}
+.ov h1{font-size:clamp(30px,5vw,60px);font-weight:800;max-width:900px}.ov p{font-size:clamp(16px,1.7vw,20px);font-weight:600;margin:10px 0 18px;max-width:700px}
+#deckB .ov h1{font-size:clamp(28px,4vw,46px)}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:var(--tab);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);z-index:3}
+.tb{position:relative;border:0;padding:0;border-radius:0 0 18px 18px;background:rgba(0,0,0,.68);cursor:pointer;transition:background .3s}
+.tb:hover{background:rgba(0,0,0,.55)}.tb.on{background:transparent;cursor:default}
+.tb b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:7px 14px;border-radius:12px;background:rgba(20,18,16,.8);color:#fff;font-size:19px;font-weight:800;white-space:nowrap}
+.tb.on b{background:var(--red)}
+.tb:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:600px){.deck{--tab:56px;--g:6px}#deckH,#deckB{--dh:calc(100svh - 176px)}.tb b{font-size:15px;padding:5px 9px}}
+.trust{background:var(--dark);color:#fff}.trust .wrap{display:flex;gap:14px 36px;flex-wrap:wrap;padding-block:16px;font-weight:700}.star{color:#FFC83D}
+</style>
+<section aria-label="Ciudades"><div class="deck" id="deckH"></div></section>
+<div class="trust"><div class="wrap"><span><span class="star">★ 4,8</span> · <span data-i="rev">160 reseñas en Google</span></span><span data-i="from">Desde 25 € / día</span><span data-i="pay">Pago con tarjeta o en el sitio</span><span data-i="cancel">Cancelación gratis hasta 48 h antes</span></div></div>
+
+<style>
+.band{padding:clamp(40px,6vw,80px) 0}.band h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
+.lead{color:var(--mut);font-size:18px;margin:8px 0 28px}
+.bikes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.bike{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.ph{aspect-ratio:4/3;background:var(--soft);display:grid;place-items:center;color:var(--mut);font-size:13px;font-weight:600}
+.ph svg{width:64%;height:auto;opacity:.75}
+.bike .in{padding:16px;display:flex;flex-direction:column;gap:4px;flex-grow:1}.bike h3{font-size:18px}.bike .sp{font-size:14px;color:var(--mut);flex-grow:1}
+.pr{font-size:15px;white-space:nowrap}.pr b{font-size:24px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}.step i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-weight:800;font-size:20px}
+.step h3{margin:14px 0 6px;font-size:21px}.step p{margin:0;color:var(--mut)}
+</style>
+<section class="band"><div class="wrap">
+<h2 data-i="bTitle">Elige tu bici</h2><p class="lead" data-i="bLead">Precio por día. Casco y candado siempre incluidos.</p>
+<div class="bikes" id="bikes"></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2 data-i="sTitle" style="margin-bottom:28px">Así de fácil</h2>
+<div class="steps">
+<div class="step"><i>1</i><h3 data-i="s1">Elige las fechas</h3><p data-i="s1t">Hoy, mañana, 3 días o una semana. El precio se calcula al momento.</p></div>
+<div class="step"><i>2</i><h3 data-i="s2">Elige tu bici</h3><p data-i="s2t">Paseo, trekking, eléctrica o patinete. Silla infantil y alforjas opcionales.</p></div>
+<div class="step"><i>3</i><h3 data-i="s3">Recógela o te la llevamos</h3><p data-i="s3t">A tu hotel, apartamento o villa. Gratis desde 2 bicis. Confirmación por WhatsApp.</p></div>
+</div></div></section>
+
+<style>
+.shop{background:var(--dark);color:#fff;border-radius:24px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;align-items:center}
+.shop p{color:#D9D3C8;font-size:18px}.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tiles div{background:#262626;border-radius:14px;padding:16px;font-weight:800}.tiles span{display:block;font-weight:500;color:#BDB6AA;font-size:14px}
+.faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 20px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}.faq summary{font-weight:800;font-size:17px;cursor:pointer}.faq p{margin:8px 0 0;color:var(--mut)}
+footer{background:var(--dark);color:#D9D3C8;padding:44px 0}@media(max-width:860px){footer{padding-bottom:110px}}footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}footer b{color:#fff}footer a{color:#fff}
+.logo-tile{width:64px;height:64px;background:#fff;border-radius:16px;padding:6px;object-fit:contain}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap"><div class="shop">
+<div><h2 data-i="tTitle">¿Pinchazo o batería? Lo reparamos todo</h2><p data-i="tText">Taller propio en Guardamar: cámaras, frenos, cambios, radios, baterías, motores y controladores. Bicis, e-bikes y patinetes.</p><a class="btn" href="#taller" data-i="tBtn">Pedir reparación</a></div>
+<div class="tiles"><div data-i="r1">Pinchazo</div><div data-i="r2">Frenos</div><div data-i="r3">Batería</div><div data-i="r4">Revisión completa</div></div>
+</div></div></section>
+<section class="band" id="venta" hidden style="padding-top:0"><div class="wrap"><h2 data-i="sale" style="margin-bottom:24px">En venta</h2><div class="bikes" id="saleList"></div></div></section>
+<section class="band" id="inicio-faq" style="padding-top:0"><div class="wrap">
+<h2 data-i="fTitle" style="margin-bottom:24px">Preguntas frecuentes</h2><div class="faq" id="faq"></div>
+</div></section>
+</main>
+
+<style>
+.view{display:none}.view.on{display:block}
+.book{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;padding-block:32px 120px}
+.col{flex:999 1 560px;display:flex;flex-direction:column;gap:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}.box h2{font-size:20px;margin-bottom:14px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{min-height:46px;padding:10px 18px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
+a.pill{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}.pill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;align-items:center;gap:14px;padding:10px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
+.row .ph{width:84px;height:64px;aspect-ratio:auto;border-radius:10px;flex-shrink:0}.row .nm{flex-grow:1}.row .nm b{display:block;font-size:17px}.row .nm span{font-size:14px;color:var(--mut)}
+.q{display:flex;align-items:center;gap:8px}.q button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:22px;font-weight:800;cursor:pointer}.q button.plus{background:var(--ink);color:var(--bg);border-color:var(--ink)}.q output{width:22px;text-align:center;font-weight:800;font-size:18px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+label.fl{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
+.fl input,.fl select{min-height:48px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:16px;font-weight:500}
+.sum{flex:1 1 320px;position:sticky;top:84px;background:var(--dark);color:#fff;border-radius:20px;padding:22px}
+.sum .l{display:flex;justify-content:space-between;gap:10px;padding:5px 0}.sum hr{border:0;border-top:1px solid #3A3A3A;margin:10px 0}
+.tot{display:flex;justify-content:space-between;align-items:baseline}.tot b{font-size:34px}.sum small{color:#BDB6AA;display:block;margin:6px 0 16px}
+.sum .btn{width:100%}.err{color:#FFB4AA;font-weight:700;font-size:14px;min-height:20px;margin-top:8px}
+.done{text-align:center;max-width:620px;margin:56px auto 120px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:40px 24px}.done img{width:150px}
+.mbar{display:none}
+@media(max-width:860px){.sum{position:static}.mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}.mbar .btn{flex-grow:1}.mbar .wa2{width:56px;display:grid;place-items:center;border-radius:14px;background:var(--green);color:#fff;font-weight:800;text-decoration:none}}
+</style>
+<main id="v-book" class="view">
+<div class="deck" id="deckB"></div>
+<div class="wrap">
+<div class="book" id="bookForm">
+<div class="col">
+<section class="box"><h2 data-i="q1">1. ¿Cuándo?</h2>
+<div class="pills" id="durs"></div>
+<div class="f"><label class="fl"><span data-i="start">Fecha de recogida</span><input type="date" id="dStart"></label><label class="fl"><span data-i="time">Hora</span><select id="dTime"></select></label></div>
+<p id="retLine" style="margin:12px 0 0;color:var(--mut)"></p></section>
+<section class="box"><h2 data-i="q2">2. ¿Qué?</h2><div id="rows"></div>
+<div class="pills" style="margin-top:8px"><button class="pill" id="xSeat" aria-pressed="false" data-i="xSeat">Silla infantil + casco</button><button class="pill" id="xBags" aria-pressed="false" data-i="xBags">Alforjas 2 × 20 L</button></div></section>
+<section class="box"><h2 data-i="q3">3. ¿Dónde y cómo?</h2>
+<div class="pills"><button class="pill" id="mSelf" data-i="mSelf">Recojo yo</button><button class="pill" id="mDel" data-i="mDel">Tráemela a mi hotel</button></div>
+<p id="pickLine" style="margin:10px 0 0;color:var(--mut)"></p>
+<div class="f"><label class="fl" id="addrWrap"><span data-i="addr">Dirección de entrega</span><input id="fAddr" autocomplete="street-address" maxlength="160"></label>
+<label class="fl"><span data-i="name">Nombre</span><input id="fName" autocomplete="name" maxlength="60"></label>
+<label class="fl"><span data-i="phone">Teléfono (WhatsApp)</span><input id="fPhone" type="tel" autocomplete="tel" placeholder="+34 …" maxlength="24"></label><input id="fWeb" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px"></div>
+<div class="pills" style="margin-top:14px"><button class="pill" id="pCard" data-i="pCard">Pagar ahora con tarjeta</button><button class="pill" id="pShop" data-i="pShop">Pagar en el sitio</button></div></section>
+</div>
+<aside class="sum"><h2 style="font-size:20px;margin-bottom:12px" data-i="yours">Tu reserva</h2><div id="lines"></div><hr>
+<div class="tot"><span data-i="total">Total</span><b id="tot">0 €</b></div><small id="dep"></small>
+<button class="btn" id="go" data-i="confirm">Confirmar reserva</button><div class="err" id="err" role="alert"></div>
+<small data-i="incl">Casco y candado incluidos. Cancelación gratis hasta 48 h antes.</small></aside>
+</div>
+<div class="done" id="bookDone" hidden><img class="cat" src="logo-cat.webp" alt=""><h2 style="font-size:34px;margin:12px 0" data-i="okT">¡Reserva hecha!</h2><p id="okLine" style="font-size:18px"></p><p style="color:var(--mut)" data-i="okDemo">En la versión real recibirás la confirmación por WhatsApp y e-mail.</p><a class="btn" href="#inicio" data-i="home">Volver al inicio</a></div>
+</div></main>
+
+<main id="v-shop" class="view"><div class="wrap" style="padding-block:28px 120px">
+<h1 style="font-size:clamp(28px,3.6vw,40px)" data-i="tTitle2">Taller en Guardamar</h1><p class="lead" data-i="tLead">Cuéntanos qué pasa. Te respondemos con precio y plazo por WhatsApp.</p>
+<div id="shopForm" class="col" style="max-width:760px">
+<section class="box"><h2 data-i="w1">1. ¿Qué reparamos?</h2><div class="pills" id="wType"></div></section>
+<section class="box"><h2 data-i="w2">2. ¿Qué ha pasado?</h2><div class="pills" id="wProb"></div></section>
+<section class="box"><h2 data-i="w3">3. Fotos y entrega</h2>
+<label class="fl"><span data-i="photos">Fotos de la avería (opcional, hasta 3)</span><input type="file" id="wFiles" accept="image/*" multiple></label>
+<div id="thumbs" style="display:flex;gap:8px;margin-top:8px"></div>
+<div class="pills" style="margin-top:14px"><button class="pill" id="wBring" aria-pressed="true" data-i="wBring">La llevo yo</button><button class="pill" id="wPick" aria-pressed="false" data-i="wPick">Recogedla en mi casa</button></div>
+<div class="f"><label class="fl"><span data-i="name">Nombre</span><input id="wName" autocomplete="name" maxlength="60"></label><label class="fl"><span data-i="phone">Teléfono (WhatsApp)</span><input id="wPhone" type="tel" placeholder="+34 …" maxlength="24"></label></div>
+<button class="btn" id="wGo" style="margin-top:16px" data-i="wSend">Enviar solicitud</button><div class="err" id="wErr" role="alert" style="color:var(--red)"></div></section>
+</div>
+<div class="done" id="shopDone" hidden><img class="cat" src="logo-cat.webp" alt=""><h2 style="font-size:32px;margin:12px 0" data-i="wOk">¡Solicitud recibida!</h2><p style="color:var(--mut)" data-i="okDemo">En la versión real recibirás la confirmación por WhatsApp y e-mail.</p><a class="btn" href="#inicio" data-i="home">Volver al inicio</a></div>
+</div></main>
+
+<main id="v-priv" class="view"><div class="wrap" style="padding-block:32px 120px;max-width:760px">
+<h1 style="font-size:32px;margin-bottom:12px">Privacidad y cookies</h1>
+<p><b>Responsable:</b> BikeRental&amp;Delivery, Calle Molivent 5, 03140 Guardamar del Segura. Contacto: +34 685 84 77 22.</p>
+<p><b>Reservas y reparaciones:</b> guardamos nombre, teléfono, dirección de entrega y detalles del pedido solo para prestar el servicio y contactarte. Base legal: ejecución del contrato.</p>
+<p><b>Analítica:</b> solo si aceptas, guardamos de forma anónima páginas vistas, tipo de dispositivo, idioma, zona horaria, origen de la visita y clics. No usamos publicidad ni servicios de terceros. Puedes cambiar tu decisión aquí:</p>
+<p><button class="pill" data-ck="yes">Aceptar analítica</button> <button class="pill" data-ck="no">Rechazar analítica</button></p>
+<p style="color:var(--mut)">Texto provisional de la versión de prueba: debe revisarlo el titular antes del lanzamiento.</p>
+</div></main>
+<main id="v-adm" class="view"><div id="adm" style="min-height:70vh"></div></main>
+<style>.ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:560px;margin:0 auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}.ck p{margin:0 0 12px;font-size:15px}.ck div{display:flex;gap:10px}.ck button{flex:1;min-height:46px;border-radius:12px;font-weight:800;border:2px solid var(--ink);cursor:pointer}.ck .y{background:var(--ink);color:var(--bg)}.ck .n{background:var(--card);color:var(--ink)}.mbar.off{display:none!important}</style>
+<div class="ck" id="ck" hidden role="dialog" aria-label="Cookies"><p><span data-i="ckT"></span> <a href="#privacidad" data-i="priv"></a></p><div><button class="n" data-ck="no" data-i="ckN">Rechazar</button><button class="y" data-ck="yes" data-i="ckY">Aceptar</button></div></div>
+<footer><div class="wrap">
+<div><img class="logo-tile" src="logo-cat.webp" alt=""><p><b>BikeRental&amp;Delivery</b></p></div>
+<div><b data-i="ftShop">Tienda y taller</b><p style="margin:6px 0" data-set="addr">Calle Molivent 5, 03140 Guardamar del Segura</p></div>
+<div><b data-i="ftCt">Contacto</b><p style="margin:6px 0"><span data-set="phone">+34 685 84 77 22</span> · <a href="https://wa.me/34685847722">WhatsApp</a></p><p style="margin:0" data-i="ftDel">Entrega en Alicante y Benidorm</p><p style="margin:12px 0 0;font-size:14px"><a href="#privacidad" data-i="priv">Privacidad y cookies</a> · <a href="#admin" style="color:#8A8172">Admin</a></p></div>
+</div></footer>
+<div class="mbar"><a class="btn" href="#reservar-guardamar" data-i="book">Reservar</a><a class="wa2" href="https://wa.me/34685847722" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2-.2-.2-.5-.3z"/></svg></a></div>
+
+<script>
+{
+const T={
+es:{demo:'Versión de prueba · las reservas no se envían de verdad',nRent:'Alquilar',nShop:'Taller',nFaq:'Preguntas',book:'Reservar',hTitle:'Alquiler de bicicletas en Guardamar, Alicante y Benidorm',hSub:'Entrega gratis en tu hotel desde 2 bicis · Casco y candado incluidos',cG:'Tienda + taller · entrega',cA:'Te la llevamos',rev:'160 reseñas en Google',from:'Desde 25 € / día',pay:'Pago con tarjeta o en el sitio',cancel:'Cancelación gratis hasta 48 h antes',bTitle:'Elige tu bici',bLead:'Precio por día. Casco y candado siempre incluidos.',choose:'Elegir',day:'día',days:'días',sTitle:'Así de fácil',s1:'Elige las fechas',s1t:'Hoy, mañana, 3 días o una semana. El precio se calcula al momento.',s2:'Elige tu bici',s2t:'Paseo, trekking, eléctrica o patinete. Silla infantil y alforjas opcionales.',s3:'Recógela o te la llevamos',s3t:'A tu hotel, apartamento o villa. Gratis desde 2 bicis. Confirmación por WhatsApp.',tTitle:'¿Pinchazo o batería? Lo reparamos todo',tText:'Taller propio en Guardamar: cámaras, frenos, cambios, radios, baterías, motores y controladores. Bicis, e-bikes y patinetes.',tBtn:'Pedir reparación',r1:'Pinchazo',r2:'Frenos',r3:'Batería',r4:'Revisión completa',fTitle:'Preguntas frecuentes',bookIn:'Alquila en',q1:'1. ¿Cuándo?',q2:'2. ¿Qué?',q3:'3. ¿Dónde y cómo?',start:'Fecha de recogida',time:'Hora',ret:'Devolución',week:'1 semana',free7:'7.º día gratis',min3:'Mínimo 3 días',xSeat:'Silla infantil + casco',xBags:'Alforjas 2 × 20 L',mSelf:'Recojo yo',mDel:'Tráemela a mi hotel',pickAt:'Recogida en la tienda: Calle Molivent 5, Guardamar',pickPt:'Recogida en el punto de entrega (te enviamos la ubicación)',addr:'Dirección de entrega',name:'Nombre',phone:'Teléfono (WhatsApp)',pCard:'Pagar ahora con tarjeta',pShop:'Pagar en el sitio',yours:'Tu reserva',total:'Total',deliv:'Entrega',dFree:'Gratis',dAsk:'precio a confirmar',dSelf:'Recogida',extras:'Extras',dep:'Fianza',depCard:'bloqueo en tarjeta',depCash:'en efectivo al recoger',confirm:'Confirmar reserva',incl:'Casco y candado incluidos. Cancelación gratis hasta 48 h antes.',eBike:'Elige al menos una bici.',eName:'Escribe tu nombre y teléfono.',eAddr:'Escribe la dirección de entrega.',okT:'¡Reserva hecha!',okDemo:'En la versión real recibirás la confirmación por WhatsApp y e-mail.',home:'Volver al inicio',bike:'bici',bikes:'bicis',tTitle2:'Taller en Guardamar',tLead:'Cuéntanos qué pasa. Te respondemos con precio y plazo por WhatsApp.',w1:'1. ¿Qué reparamos?',w2:'2. ¿Qué ha pasado?',w3:'3. Fotos y entrega',photos:'Fotos de la avería (opcional, hasta 3)',wBring:'La llevo yo',wPick:'Recogedla en mi casa',wSend:'Enviar solicitud',wOk:'¡Solicitud recibida!',wErr:'Elige qué reparamos, qué ha pasado y deja tu nombre y teléfono.',ftShop:'Tienda y taller',ftCt:'Contacto',ftDel:'Entrega en Alicante y Benidorm',
+types:['Bicicleta','E-bike','Patinete','Scooter de movilidad'],probs:['Pinchazo / cámara','Frenos','Cambios y cadena','Ruedas y radios','Batería','Motor / controlador','Revisión completa','No sé qué es'],
+specs:['Ruedas 26–28", 6–7 velocidades','Ruedas 26–28", 21 velocidades','Hasta 70 km, 25 km/h, 250 W','Hasta 35 km, 25 km/h','Hasta 18 km, mínimo 3 días'],names:['City Bike','Trekking Bike','E-Bike','Patinete Xiaomi','Scooter de movilidad'],
+faq:[['¿La entrega es gratis?','Sí, desde 2 bicis. Para 1 bici te confirmamos el precio.'],['¿Hay fianza?','Siempre: 30 € bicis, 50 € eléctricas y patinetes. Se devuelve al entregar.'],['¿Puedo cancelar?','Gratis hasta 48 horas antes del inicio del alquiler.'],['¿Qué está incluido?','Casco y candado. Con la e-bike también cargador y soporte para el móvil.'],['¿Qué necesito llevar?','DNI o pasaporte de la persona que alquila.'],['¿Cómo pago?','Con tarjeta al reservar o en el sitio al recoger.']]},
+en:{demo:'Test version · bookings are not really sent',nRent:'Rent',nShop:'Workshop',nFaq:'FAQ',book:'Book now',hTitle:'Bike rental in Guardamar, Alicante and Benidorm',hSub:'Free delivery to your hotel from 2 bikes · Helmet and lock included',cG:'Shop + workshop · delivery',cA:'We deliver',rev:'160 Google reviews',from:'From €25 / day',pay:'Pay by card or on site',cancel:'Free cancellation up to 48 h before',bTitle:'Choose your bike',bLead:'Price per day. Helmet and lock always included.',choose:'Choose',day:'day',days:'days',sTitle:'That easy',s1:'Pick your dates',s1t:'Today, tomorrow, 3 days or a week. The price updates instantly.',s2:'Pick your bike',s2t:'City, trekking, e-bike or scooter. Child seat and bags optional.',s3:'Collect it or we bring it',s3t:'To your hotel, apartment or villa. Free from 2 bikes. Confirmation on WhatsApp.',tTitle:'Flat tyre or battery? We fix it all',tText:'Our own workshop in Guardamar: tubes, brakes, gears, spokes, batteries, motors and controllers. Bikes, e-bikes and scooters.',tBtn:'Request a repair',r1:'Flat tyre',r2:'Brakes',r3:'Battery',r4:'Full service',fTitle:'Frequently asked questions',bookIn:'Rent in',q1:'1. When?',q2:'2. What?',q3:'3. Where and how?',start:'Pick-up date',time:'Time',ret:'Return',week:'1 week',free7:'7th day free',min3:'Minimum 3 days',xSeat:'Child seat + helmet',xBags:'Bags 2 × 20 L',mSelf:'I collect it',mDel:'Bring it to my hotel',pickAt:'Collect at the shop: Calle Molivent 5, Guardamar',pickPt:'Collect at the pick-up point (we send you the location)',addr:'Delivery address',name:'Name',phone:'Phone (WhatsApp)',pCard:'Pay now by card',pShop:'Pay on site',yours:'Your booking',total:'Total',deliv:'Delivery',dFree:'Free',dAsk:'price to confirm',dSelf:'Collection',extras:'Extras',dep:'Deposit',depCard:'held on card',depCash:'cash at pick-up',confirm:'Confirm booking',incl:'Helmet and lock included. Free cancellation up to 48 h before.',eBike:'Choose at least one bike.',eName:'Enter your name and phone.',eAddr:'Enter the delivery address.',okT:'Booking done!',okDemo:'In the real version you will get the confirmation on WhatsApp and by e-mail.',home:'Back to home',bike:'bike',bikes:'bikes',tTitle2:'Workshop in Guardamar',tLead:'Tell us what happened. We reply with price and time on WhatsApp.',w1:'1. What do we fix?',w2:'2. What happened?',w3:'3. Photos and hand-over',photos:'Photos of the problem (optional, up to 3)',wBring:'I bring it',wPick:'Pick it up at my place',wSend:'Send request',wOk:'Request received!',wErr:'Choose what to fix, what happened, and leave your name and phone.',ftShop:'Shop and workshop',ftCt:'Contact',ftDel:'Delivery in Alicante and Benidorm',
+types:['Bike','E-bike','Scooter','Mobility scooter'],probs:['Flat / tube','Brakes','Gears and chain','Wheels and spokes','Battery','Motor / controller','Full service','Not sure'],
+specs:['26–28" wheels, 6–7 gears','26–28" wheels, 21 gears','Up to 70 km, 25 km/h, 250 W','Up to 35 km, 25 km/h','Up to 18 km, minimum 3 days'],names:['City Bike','Trekking Bike','E-Bike','Xiaomi e-scooter','Mobility scooter'],
+faq:[['Is delivery free?','Yes, from 2 bikes. For 1 bike we confirm the price.'],['Is there a deposit?','Always: €30 for bikes, €50 for e-bikes and scooters. Returned at drop-off.'],['Can I cancel?','Free up to 48 hours before the rental starts.'],['What is included?','Helmet and lock. With the e-bike also a charger and phone holder.'],['What do I need to bring?','ID card or passport of the renter.'],['How do I pay?','By card when booking or on site at pick-up.']]},
+ru:{demo:'Тестовая версия · брони никуда не отправляются',nRent:'Аренда',nShop:'Мастерская',nFaq:'Вопросы',book:'Забронировать',hTitle:'Аренда велосипедов в Гуардамаре, Аликанте и Бенидорме',hSub:'Бесплатная доставка в отель от 2 велосипедов · Шлем и замок включены',cG:'Магазин + мастерская · доставка',cA:'Привезём к вам',rev:'160 отзывов в Google',from:'От 25 € в день',pay:'Оплата картой или на месте',cancel:'Бесплатная отмена за 48 ч',bTitle:'Выберите велосипед',bLead:'Цена за день. Шлем и замок всегда включены.',choose:'Выбрать',day:'день',days:'дн.',sTitle:'Всё просто',s1:'Выберите даты',s1t:'Сегодня, завтра, 3 дня или неделя. Цена считается сразу.',s2:'Выберите велосипед',s2t:'Городской, трекинговый, электро или самокат. Детское кресло и сумки по желанию.',s3:'Заберите или мы привезём',s3t:'В отель, апартаменты или виллу. Бесплатно от 2 велосипедов. Подтверждение в WhatsApp.',tTitle:'Прокол или батарея? Починим всё',tText:'Своя мастерская в Гуардамаре: камеры, тормоза, переключатели, спицы, батареи, моторы и контроллеры. Велосипеды, электровелосипеды и самокаты.',tBtn:'Заказать ремонт',r1:'Прокол',r2:'Тормоза',r3:'Батарея',r4:'Полное ТО',fTitle:'Частые вопросы',bookIn:'Аренда:',q1:'1. Когда?',q2:'2. Что?',q3:'3. Где и как?',start:'Дата выдачи',time:'Время',ret:'Возврат',week:'1 неделя',free7:'7-й день бесплатно',min3:'Минимум 3 дня',xSeat:'Детское кресло + шлем',xBags:'Сумки 2 × 20 л',mSelf:'Заберу сам',mDel:'Привезите в отель',pickAt:'Выдача в магазине: Calle Molivent 5, Гуардамар',pickPt:'Выдача в точке (пришлём геолокацию)',addr:'Адрес доставки',name:'Имя',phone:'Телефон (WhatsApp)',pCard:'Оплатить картой сейчас',pShop:'Оплатить на месте',yours:'Ваша бронь',total:'Итого',deliv:'Доставка',dFree:'Бесплатно',dAsk:'цена уточняется',dSelf:'Самовывоз',extras:'Допы',dep:'Залог',depCard:'блокировка на карте',depCash:'наличными при выдаче',confirm:'Подтвердить бронь',incl:'Шлем и замок включены. Бесплатная отмена за 48 ч.',eBike:'Выберите хотя бы один велосипед.',eName:'Укажите имя и телефон.',eAddr:'Укажите адрес доставки.',okT:'Бронь оформлена!',okDemo:'В настоящей версии подтверждение придёт в WhatsApp и на e-mail.',home:'На главную',bike:'вел.',bikes:'вел.',tTitle2:'Мастерская в Гуардамаре',tLead:'Расскажите, что случилось. Ответим с ценой и сроком в WhatsApp.',w1:'1. Что чиним?',w2:'2. Что случилось?',w3:'3. Фото и передача',photos:'Фото поломки (по желанию, до 3)',wBring:'Привезу сам',wPick:'Заберите у меня',wSend:'Отправить заявку',wOk:'Заявка принята!',wErr:'Выберите, что чиним и что случилось, и оставьте имя и телефон.',ftShop:'Магазин и мастерская',ftCt:'Контакты',ftDel:'Доставка по Аликанте и Бенидорму',
+types:['Велосипед','Электровелосипед','Самокат','Скутер для людей с огр. подвижностью'],probs:['Прокол / камера','Тормоза','Переключатели и цепь','Колёса и спицы','Батарея','Мотор / контроллер','Полное ТО','Не знаю, что сломалось'],
+specs:['Колёса 26–28", 6–7 скоростей','Колёса 26–28", 21 скорость','До 70 км, 25 км/ч, 250 Вт','До 35 км, 25 км/ч','До 18 км, минимум 3 дня'],names:['City Bike','Trekking Bike','E-Bike','Самокат Xiaomi','Скутер для людей с огр. подвижностью'],
+faq:[['Доставка бесплатная?','Да, от 2 велосипедов. Для одного цену подтвердим.'],['Есть ли залог?','Всегда: 30 € за велосипед, 50 € за электро и самокаты. Возвращается при сдаче.'],['Можно отменить?','Бесплатно не позднее чем за 48 часов до начала аренды.'],['Что входит?','Шлем и замок. К электровелосипеду ещё зарядка и держатель телефона.'],['Что взять с собой?','Паспорт или ID того, кто арендует.'],['Как оплатить?','Картой при бронировании или на месте при выдаче.']]}};
+Object.assign(T.es,{demo:'Versión de prueba · sin pago real',ckT:'Usamos analítica propia y anónima para mejorar la web (páginas vistas, dispositivo, clics). Sin publicidad ni terceros.',ckY:'Aceptar',ckN:'Rechazar',priv:'Privacidad y cookies',saving:'Guardando…',saveErr:'No se pudo guardar. Escríbenos por WhatsApp.',rate:'Espera un minuto antes de enviar otra reserva.',ePhone:'Revisa el teléfono.',from2:'desde',okDemo:'Hemos recibido tu reserva. Te escribiremos por WhatsApp para confirmarla.',unk:'No sé qué es',sale:'Bicis en venta',nw:'Nueva',us:'Usada',ask:'Preguntar'});
+Object.assign(T.en,{demo:'Test version · no real payment',ckT:'We use our own anonymous analytics to improve the site (pages, device, clicks). No ads, no third parties.',ckY:'Accept',ckN:'Reject',priv:'Privacy and cookies',saving:'Saving…',saveErr:'Could not save. Message us on WhatsApp.',rate:'Please wait a minute before sending another booking.',ePhone:'Check the phone number.',from2:'from',okDemo:'We have your booking. We will message you on WhatsApp to confirm it.',unk:'Not sure',sale:'Bikes for sale',nw:'New',us:'Used',ask:'Ask'});
+Object.assign(T.ru,{demo:'Тестовая версия · без настоящей оплаты',ckT:'Мы используем собственную анонимную статистику, чтобы улучшать сайт (страницы, устройство, нажатия). Без рекламы и сторонних сервисов.',ckY:'Принять',ckN:'Отклонить',priv:'Конфиденциальность и cookies',saving:'Сохраняем…',saveErr:'Не удалось сохранить. Напишите нам в WhatsApp.',rate:'Подождите минуту перед следующей бронью.',ePhone:'Проверьте номер телефона.',from2:'от',okDemo:'Бронь получена. Мы напишем вам в WhatsApp для подтверждения.',unk:'Не знаю, что сломалось',sale:'Велосипеды на продажу',nw:'Новый',us:'Б/у',ask:'Спросить'});
+const DEF_P=[[25,45,45,55,65,75,30,1],[25,45,55,65,75,85,30,1],[35,60,80,100,120,140,50,1],[30,60,75,95,115,135,50,1],[0,0,75,95,115,135,50,3]],IDS=['city','trek','ebike','xiaomi','mobility'];
+let BIKES=IDS.map((id,i)=>({id,name:{es:T.es.names[i],en:T.en.names[i],ru:T.ru.names[i]},spec:{es:T.es.specs[i],en:T.en.specs[i],ru:T.ru.specs[i]},p:DEF_P[i].slice(0,6),dep:DEF_P[i][6],min:DEF_P[i][7],photo:''}));
+let REP=[],SALE=[],SET={phone:'+34 685 84 77 22',wa:'34685847722',addr:'Calle Molivent 5, 03140 Guardamar del Segura',del1:0,cancel:48};
+const DUR=[1,2,3,7],CITY={guardamar:'Guardamar',alicante:'Alicante',benidorm:'Benidorm'};
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let L=ls.get('brd-lang')||(navigator.language||'es').slice(0,2);if(!T[L])L='es';
+const S={home:'guardamar',city:'guardamar',days:3,qty:[2,0,0,0,0],seat:false,bags:false,del:true,card:true,wType:-1,wProb:-1,wPick:false};
+const t=k=>T[L][k];
+const icon='<svg viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><circle cx="26" cy="46" r="20"/><circle cx="94" cy="46" r="20"/><path d="M26 46l22-26h30l16 26M48 20l12 26 18-26M44 12h12M74 12h10"/></svg>';
+const safeImg=u=>typeof u==='string'&&/^\/_blob\/[A-Za-z0-9_-]+$/.test(u)?u:'';
+const pic=(b,cls)=>{const u=safeImg(b.photo);return u?`<img src="${u}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">`:icon};
+const tx=(o)=>o&&typeof o==='object'?(o[L]||o.es||''):String(o??'');
+function price(i,d){return +BIKES[i].p[Math.min(d,6)-1]||0}
+function dayWord(d){return d===7?t('week'):d+' '+(d===1?t('day'):t('days'))}
+function applyLang(){document.documentElement.lang=L;document.querySelectorAll('[data-i]').forEach(e=>{const v=t(e.dataset.i);if(typeof v==='string')e.textContent=v});document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+$('#bikes').innerHTML=BIKES.map((b,i)=>{const md=b.min||1;return `<article class="bike"><div class="ph">${pic(b)}</div><div class="in"><h3>${esc(tx(b.name))}</h3><span class="sp">${esc(tx(b.spec))}</span><span class="pr"><b>${price(i,md)} €</b> / ${md>1?esc(dayWord(md)):esc(t('day'))}</span><a class="btn" style="margin-top:10px;background:var(--ink);color:var(--bg)" href="#reservar-guardamar" data-b="${i}">${esc(t('choose'))}</a></div></article>`}).join('');
+$('#faq').innerHTML=t('faq').map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
+$('#wType').innerHTML=t('types').map((x,i)=>`<button class="pill" data-w="${i}" aria-pressed="${S.wType===i}">${esc(x)}</button>`).join('');
+const probs=REP.length?REP.map(r=>tx(r.name)+(r.from?' · '+t('from2')+' '+r.from+' €':'')).concat([t('unk')]):t('probs');
+$('#wProb').innerHTML=probs.map((x,i)=>`<button class="pill" data-p="${i}" aria-pressed="${S.wProb===i}">${esc(x)}</button>`).join('');
+const tiles=document.querySelectorAll('.tiles div');if(REP.length)tiles.forEach((d,i)=>{const r=REP[i];if(r){d.textContent=tx(r.name);if(r.from){const s=document.createElement('span');s.textContent=t('from2')+' '+r.from+' €';d.append(s)}}});
+document.querySelectorAll('[data-set=addr]').forEach(e=>e.textContent=SET.addr);document.querySelectorAll('[data-set=phone]').forEach(e=>e.textContent=SET.phone);
+$('#venta').hidden=!SALE.length;$('#saleList').innerHTML=SALE.map(s=>`<article class="bike"><div class="ph">${pic(s)}</div><div class="in"><h3>${esc(s.title)}</h3><span class="sp">${esc((s.size?s.size+' · ':'')+(s.cond==='new'?t('nw'):t('us')))}</span><span class="pr"><b>${esc(+s.price||0)} €</b></span><a class="btn" style="margin-top:10px;background:var(--ink);color:var(--bg)" href="https://wa.me/${esc(String(SET.wa||'').replace(/\D/g,''))}">${esc(t('ask'))}</a></div></article>`).join('');
+deck('#deckH','h');deck('#deckB','b');renderBook()}
+const CN={es:{guardamar:'Guardamar',alicante:'Alicante',benidorm:'Benidorm'},en:{guardamar:'Guardamar',alicante:'Alicante',benidorm:'Benidorm'},ru:{guardamar:'Гуардамар',alicante:'Аликанте',benidorm:'Бенидорм'}};
+const LOC=c=>L==='ru'?({guardamar:'в Гуардамаре',alicante:'в Аликанте',benidorm:'в Бенидорме'})[c]:(L==='en'?'in ':'en ')+CN[L][c];
+const PRE={es:['Alquiler de bicicletas','Alquila','Reservar'],en:['Bike rental','Rent','Book'],ru:['Аренда велосипедов','Аренда','Забронировать']};
+const phone=()=>innerWidth<900&&innerWidth<innerHeight;let wasPhone=null;
+function ovHtml(mode,c){return mode==='h'?`<h1>${esc(PRE[L][0]+' '+LOC(c))}</h1><p>${esc(t('hSub'))}</p><a class="btn" href="#reservar-${c}">${esc(PRE[L][2]+' '+LOC(c))}</a>`:`<h1>${esc(PRE[L][1]+' '+LOC(c))}</h1>`}
+function deck(id,mode){const act=mode==='h'?S.home:S.city,ph=phone();
+$(id).innerHTML=`<div class="vw" style="background-image:url(${VID[act][ph?3:2]})"><video muted loop playsinline autoplay preload="auto" src="${VID[act][ph?1:0]}" aria-hidden="true"></video></div><div class="ov">${ovHtml(mode,act)}</div><div class="tabs" role="tablist">`+Object.keys(CITY).map(c=>`<button class="tb${c===act?' on':''}" role="tab" aria-selected="${c===act}" data-go="${mode}:${c}"><b>${esc(CN[L][c])}</b></button>`).join('')+'</div>';
+$(id).querySelector('video').play().catch(()=>{});$(id).dataset.act=act;$(id).dataset.mode=mode;wasPhone=ph;shape($(id))}
+function setDeck(id,c){const el=$(id);if(!el.querySelector('.vw')||el.dataset.act===c)return;const ph=phone(),w=el.querySelector('.vw'),v=w.querySelector('video');
+w.style.backgroundImage='url('+VID[c][ph?3:2]+')';v.src=VID[c][ph?1:0];v.play().catch(()=>{});el.querySelector('.ov').innerHTML=ovHtml(el.dataset.mode,c);
+el.querySelectorAll('.tb').forEach(b=>{const on=b.dataset.go.endsWith(':'+c);b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});el.dataset.act=c}
+function shape(el){const W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;const cs=getComputedStyle(el),T=parseFloat(cs.getPropertyValue('--tab')),G=parseFloat(cs.getPropertyValue('--g')),R=18,tw=(W-2*G)/3,y=H-T;
+let d=`M0 ${R}A${R} ${R} 0 0 1 ${R} 0H${W-R}A${R} ${R} 0 0 1 ${W} ${R}V${y+1}H0Z`;
+for(let i=0;i<3;i++){const x=i*(tw+G);d+=`M${x} ${y}H${x+tw}V${H-R}A${R} ${R} 0 0 1 ${x+tw-R} ${H}H${x+R}A${R} ${R} 0 0 1 ${x} ${H-R}Z`}
+const u='url("data:image/svg+xml,'+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${W}' height='${H}' viewBox='0 0 ${W} ${H}'><path d='${d}'/></svg>`)+'")';
+const m=el.querySelector('.vw');m.style.webkitMaskImage=u;m.style.maskImage=u;m.style.borderRadius='0'}
+const deckRO=new ResizeObserver(es=>es.forEach(x=>shape(x.target)));
+const VID={guardamar:['hero-d.mp4','hero-m.mp4','poster-d.jpg','poster-m.jpg'],alicante:['ali-d.mp4','ali-m.mp4','ali-pd.jpg','ali-pm.jpg'],benidorm:['ben-d.mp4','ben-m.mp4','ben-pd.jpg','ben-pm.jpg']};
+function calc(){let total=0,dep=0,n=0;const items=[];BIKES.forEach((b,i)=>{const ok=S.days>=(b.min||1);if(!ok)S.qty[i]=0;const q=S.qty[i]||0;if(q){const pr=price(i,S.days);total+=pr*q;dep+=(+b.dep||0)*q;n+=q;items.push({id:b.id,name:tx(b.name),q,sum:pr*q})}});
+const ex=(S.seat?1:0)+(S.bags?1:0),exSum=ex?(S.days===7?30:5*S.days)*ex:0;total+=exSum;const delFee=S.del&&n===1&&SET.del1?+SET.del1:0;total+=delFee;return{total,dep,n,items,exSum,delFee}}
+function renderBook(){setDeck('#deckB',S.city);
+$('#durs').innerHTML=DUR.map(d=>`<button class="pill" data-d="${d}" aria-pressed="${S.days===d}">${esc(dayWord(d))}</button>`).join('');
+const st=new Date($('#dStart').value+'T12:00');const r=new Date(st);r.setDate(r.getDate()+S.days);
+$('#retLine').textContent=t('ret')+': '+(isNaN(r)?'—':r.toLocaleDateString(L,{weekday:'short',day:'numeric',month:'short'}))+', '+$('#dTime').value;
+const c=calc();
+$('#rows').innerHTML=BIKES.map((b,i)=>{const ok=S.days>=(b.min||1),pr=price(i,S.days),q=S.qty[i]||0;
+return `<div class="row"><div class="ph">${pic(b)}</div><div class="nm"><b>${esc(tx(b.name))}</b><span>${ok?esc(pr+' € · '+dayWord(S.days)+(S.days===7?' · '+t('free7'):'')):esc(t('min3'))}</span></div><div class="q"><button data-m="${i}" aria-label="−">−</button><output>${q}</output><button class="plus" data-a="${i}" aria-label="+" ${ok?'':'disabled'}>+</button></div></div>`}).join('');
+const lines=c.items.map(x=>[x.q+' × '+x.name,x.sum+' €']);if(c.exSum)lines.push([t('extras'),c.exSum+' €']);
+lines.push([t('deliv'),S.del?(c.n>=2?t('dFree'):(c.delFee?c.delFee+' €':t('dAsk'))):t('dSelf')]);
+$('#lines').innerHTML=lines.map(l=>`<div class="l"><span>${esc(l[0])}</span><b>${esc(l[1])}</b></div>`).join('');
+$('#tot').textContent=c.total+' €';$('#dep').textContent=t('dep')+' '+c.dep+' € · '+(S.days<=5?t('depCard'):t('depCash'));
+$('#xSeat').setAttribute('aria-pressed',S.seat);$('#xBags').setAttribute('aria-pressed',S.bags);
+$('#mSelf').setAttribute('aria-pressed',!S.del);$('#mDel').setAttribute('aria-pressed',S.del);$('#pCard').setAttribute('aria-pressed',S.card);$('#pShop').setAttribute('aria-pressed',!S.card);
+$('#addrWrap').hidden=!S.del;$('#pickLine').textContent=S.del?'':(S.city==='guardamar'?t('pickAt'):t('pickPt'));
+S.n=c.n;S.total=c.total;S.c=c}
+let VIEW='inicio';
+function route(){const h=location.hash.slice(1)||'inicio';const m=h.match(/^reservar-(guardamar|alicante|benidorm)$/);VIEW=m?'reservar':h;
+const home=(h==='inicio'||h==='inicio-faq');$('#v-home').hidden=!home;
+$('#v-book').classList.toggle('on',!!m);$('#v-shop').classList.toggle('on',h==='taller');$('#v-adm').classList.toggle('on',h==='admin');$('#v-priv').classList.toggle('on',h==='privacidad');
+document.querySelector('footer').hidden=h==='admin';document.querySelector('.mbar').classList.toggle('off',h==='admin');
+if(m){S.city=m[1];$('#bookForm').hidden=false;$('#bookDone').hidden=true;renderBook();scrollTo(0,0)}
+if(h==='taller'){$('#shopForm').hidden=false;$('#shopDone').hidden=true;scrollTo(0,0)}
+if(h==='admin')openAdmin();
+if(h==='inicio'||h==='privacidad')scrollTo(0,0);if(h==='inicio-faq')$('#inicio-faq').scrollIntoView();AN.view(m?'reservar-'+m[1]:h)}
+// ---------- data ----------
+let DB=null,UID=null;
+const demoOK=x=>!x||x.message==='nodb'||x.code==='invalid_argument'||x.code==='not_granted'||x.code==='revoked';
+const clean=(v,n)=>String(v||'').replace(/[\u0000-\u001f]/g,' ').trim().slice(0,n);
+async function initData(){if(!window.claude||!claude.use)return;try{DB=await claude.use('db')}catch(e){DB=null}if(!DB)return;try{const u=await claude.use('user');UID=u?await u.id():null}catch(e){UID=null}
+try{const [bs,rs,st,sl]=await Promise.all([DB.collection('bikes').orderBy('order').get(),DB.collection('repairs').orderBy('order').get(),DB.doc('site/settings').get(),DB.collection('sale').where('active','==',true).limit(50).get()]);SALE=sl.docs.map(d=>({...d.data(),id:d.id}));
+const nb=bs.docs.map(d=>({...d.data(),id:d.id})).filter(b=>b.active!==false&&Array.isArray(b.p)&&b.p.length===6);
+if(nb.length){BIKES=nb;S.qty=BIKES.map((b,i)=>i===0?2:0)}
+REP=rs.docs.map(d=>({...d.data(),id:d.id})).filter(r=>r.active!==false);
+if(st.exists)SET={...SET,...st.data()};applyLang()}catch(e){console.warn('db',e&&e.code)}
+AN.start()}
+async function save(col,data){if(!DB||!UID)throw new Error('nodb');const ref=DB.doc(col+'/'+UID),s=await ref.get(),list=s.exists&&Array.isArray(s.data().list)?s.data().list.slice(0,99):[];data.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);list.unshift(data);await ref.set({list,last:Date.now()})}
+// ---------- analytics (only with consent) ----------
+const AN=(()=>{let sid=null,doc=null,data=null,dirty=false,timer=null,t0=Date.now(),cur='',vs=0;
+const ok=()=>ls.get('brd-consent')==='yes'&&DB&&UID;let prev=[];
+const dev=()=>{const u=navigator.userAgent;return /iPad|Tablet/i.test(u)||(/Android/i.test(u)&&!/Mobile/i.test(u))?'tablet':(/Mobi|iPhone|Android/i.test(u)?'mobile':'desktop')};
+const os=()=>{const u=navigator.userAgent;return /iPhone|iPad|iOS/.test(u)?'iOS':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac OS/.test(u)?'macOS':/Linux/.test(u)?'Linux':'other'};
+const br=()=>{const u=navigator.userAgent;return /Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/SamsungBrowser/.test(u)?'Samsung':/Chrome\//.test(u)?'Chrome':/Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'other'};
+const src=()=>{let r='';try{r=document.referrer?new URL(document.referrer).hostname:''}catch(e){}const k=r.replace(/^www\./,'');
+const g=/google\./.test(k)?['search','Google']:/bing\.|duckduckgo|yahoo|yandex|ecosia/.test(k)?['search',k]:/instagram/.test(k)?['social','Instagram']:/facebook|fb\.com/.test(k)?['social','Facebook']:/tiktok/.test(k)?['social','TikTok']:/t\.co$|x\.com|twitter/.test(k)?['social','X']:/whatsapp/.test(k)?['msg','WhatsApp']:/t\.me|telegram/.test(k)?['msg','Telegram']:/claude\.ai/.test(k)?['test','claude.ai']:k?['ref',k]:['direct','—'];return{type:g[0],name:g[1]}};
+function did(){let d=ls.get('brd-did');if(!d){d=Math.random().toString(36).slice(2,12);ls.set('brd-did',d)}return d}
+async function flush(){if(!doc||!dirty)return;dirty=false;data.dur=Math.round((Date.now()-t0)/1000);data.last=Date.now();try{await doc.set({sessions:[data,...prev],last:Date.now()})}catch(e){}}
+async function start(){if(!ok()||doc)return;sid=Date.now().toString(36)+Math.random().toString(36).slice(2,7);doc=DB.doc('visits/'+UID);try{const s=await doc.get();prev=s.exists&&Array.isArray(s.data().sessions)?s.data().sessions.slice(0,59):[]}catch(e){prev=[]}
+data={sid,did:did(),start:Date.now(),last:Date.now(),day:new Date().toLocaleDateString('sv'),dev:dev(),os:os(),br:br(),lang:L,ul:(navigator.language||'').slice(0,5),tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'',w:innerWidth,h:innerHeight,src:src(),pages:[],clicks:{},scroll:{},book:0,dur:0};
+if(cur)data.pages.push(cur);dirty=true;flush();timer=setInterval(flush,15000);
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()})}
+function view(v){cur=v;if(!data)return;if(data.pages[data.pages.length-1]!==v&&data.pages.length<40){data.pages.push(v);dirty=true}}
+function click(k){if(!data)return;k=clean(k,40);if(!k)return;const n=Object.keys(data.clicks).length;if(data.clicks[k]||n<60){data.clicks[k]=(data.clicks[k]||0)+1;dirty=true}}
+function scroll(){if(!data)return;const p=Math.min(100,Math.round((scrollY+innerHeight)/document.documentElement.scrollHeight*100));if((data.scroll[cur]||0)<p){data.scroll[cur]=p;dirty=true}}
+function booked(){if(!data)return;data.book=(data.book||0)+1;dirty=true;flush()}
+return{start,view,click,scroll,booked,flush}})();
+addEventListener('scroll',()=>AN.scroll(),{passive:true});
+function consent(v){ls.set('brd-consent',v);$('#ck').hidden=true;if(v==='yes')AN.start()}
+// ---------- admin ----------
+let ADM=false;function openAdmin(){const box=$('#adm');if(ADM){window.BRDAdmin&&BRDAdmin.refresh();return}ADM=true;box.textContent='…';
+const sc=document.createElement('script');sc.src='admin.js?v=1';sc.onload=()=>BRDAdmin.mount(box,{DB,esc,BIKES:()=>BIKES,reload:initData});sc.onerror=()=>{box.textContent='admin.js'};document.body.append(sc)}
+// init dates
+const tm=new Date();tm.setDate(tm.getDate()+1);$('#dStart').value=tm.getFullYear()+'-'+String(tm.getMonth()+1).padStart(2,'0')+'-'+String(tm.getDate()).padStart(2,'0');
+for(let h=9;h<=19;h++)for(const m of['00','30']){if(h===19&&m==='30')continue;const o=document.createElement('option');o.textContent=String(h).padStart(2,'0')+':'+m;if(h===10&&m==='00')o.selected=true;$('#dTime').append(o)}
+// events
+let busy=false;
+document.addEventListener('click',async e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+AN.click(d.go?('город: '+d.go.split(':')[1]):(b.getAttribute('aria-label')||b.textContent||b.id||b.getAttribute('href')));
+if(d.ck){consent(d.ck);return}
+if(d.go){const[m,c]=d.go.split(':');if(m==='h'){S.home=c;setDeck('#deckH',c)}else location.hash='reservar-'+c;return}
+if(d.l){L=d.l;ls.set('brd-lang',L);applyLang();return}
+if(d.d){S.days=+d.d;renderBook();return}
+if(d.a){S.qty[+d.a]=Math.min(9,(S.qty[+d.a]||0)+1);renderBook();return}
+if(d.m){S.qty[+d.m]=Math.max(0,(S.qty[+d.m]||0)-1);renderBook();return}
+if(d.b){S.qty=BIKES.map(()=>0);S.qty[+d.b]=1;const md=BIKES[+d.b].min||1;if(S.days<md)S.days=md===2?2:3}
+if(d.w){S.wType=+d.w;applyLang();return}if(d.p){S.wProb=+d.p;applyLang();return}
+const id=b.id;
+if(id==='xSeat'){S.seat=!S.seat;renderBook()}if(id==='xBags'){S.bags=!S.bags;renderBook()}
+if(id==='mSelf'){S.del=false;renderBook()}if(id==='mDel'){S.del=true;renderBook()}
+if(id==='pCard'){S.card=true;renderBook()}if(id==='pShop'){S.card=false;renderBook()}
+if(id==='wBring'||id==='wPick'){S.wPick=id==='wPick';$('#wBring').setAttribute('aria-pressed',!S.wPick);$('#wPick').setAttribute('aria-pressed',S.wPick)}
+if(id==='go'&&!busy){const ph=clean($('#fPhone').value,24),nm=clean($('#fName').value,60),ad=clean($('#fAddr').value,160);
+let err=!S.n?t('eBike'):(S.del&&!ad)?t('eAddr'):(!nm||!ph)?t('eName'):!/^[+\d][\d\s().-]{6,22}$/.test(ph)?t('ePhone'):'';
+const last=+ls.get('brd-last')||0;if(!err&&Date.now()-last<60000)err=t('rate');if($('#fWeb').value)err=' ';
+$('#err').textContent=err;if(err)return;
+busy=true;$('#go').textContent=t('saving');const c=S.c;
+const order={ts:Date.now(),day:new Date().toLocaleDateString('sv'),city:S.city,start:$('#dStart').value,time:$('#dTime').value,days:S.days,items:c.items,extras:{seat:S.seat,bags:S.bags,sum:c.exSum},
+delivery:S.del,addr:S.del?ad:'',name:nm,phone:ph,lang:L,pay:S.card?'card':'shop',total:c.total,deposit:c.dep,depHow:S.days<=5?'card':'cash',advance:0,depStatus:'pending',status:'new',note:''};
+try{try{await save('orders',order)}catch(x){if(!demoOK(x))throw x}
+ls.set('brd-last',String(Date.now()));AN.booked();
+$('#okLine').textContent=CN[L][S.city]+' · '+S.n+' '+(S.n===1?t('bike'):t('bikes'))+' · '+dayWord(S.days)+' · '+S.total+' €';$('#bookForm').hidden=true;$('#bookDone').hidden=false;scrollTo(0,0)}
+catch(x){$('#err').textContent=t('saveErr')}finally{busy=false;$('#go').textContent=t('confirm')}}
+if(id==='wGo'&&!busy){const nm=clean($('#wName').value,60),ph=clean($('#wPhone').value,24);const ok=S.wType>=0&&S.wProb>=0&&nm&&ph;
+if(!ok){$('#wErr').textContent=t('wErr');return}if(!/^[+\d][\d\s().-]{6,22}$/.test(ph)){$('#wErr').textContent=t('ePhone');return}
+busy=true;const prob=REP.length?(REP[S.wProb]?tx(REP[S.wProb].name):t('unk')):t('probs')[S.wProb];
+const rq={ts:Date.now(),day:new Date().toLocaleDateString('sv'),type:t('types')[S.wType],problem:prob,pickup:S.wPick,name:nm,phone:ph,lang:L,photos:($('#wFiles').files||[]).length,status:'new',price:0,note:''};
+try{try{await save('rreq',rq)}catch(x){if(!demoOK(x))throw x}$('#wErr').textContent='';$('#shopForm').hidden=true;$('#shopDone').hidden=false;scrollTo(0,0)}catch(x){$('#wErr').textContent=t('saveErr')}finally{busy=false}}
+});
+['dStart','dTime'].forEach(i=>$('#'+i).addEventListener('change',renderBook));
+$('#wFiles').addEventListener('change',e=>{$('#thumbs').innerHTML='';[...e.target.files].slice(0,3).forEach(f=>{const im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt='';im.style.cssText='width:84px;height:84px;object-fit:cover;border-radius:10px';$('#thumbs').append(im)})});
+addEventListener('resize',()=>{if(phone()!==wasPhone){deck('#deckH','h');deck('#deckB','b')}});
+if(!ls.get('brd-consent'))$('#ck').hidden=false;
+addEventListener('hashchange',route);applyLang();route();deckRO.observe($('#deckH'));deckRO.observe($('#deckB'));initData();
+}
+</script>
+</body>
+</html>
