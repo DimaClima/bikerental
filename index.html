@@ -344,7 +344,7 @@ addEventListener('scroll',()=>AN.scroll(),{passive:true});
 function consent(v){ls.set('brd-consent',v);$('#ck').hidden=true;if(v==='yes')AN.start()}
 // ---------- admin ----------
 let ADM=false,READY=null;async function openAdmin(){const box=$('#adm');if(ADM){window.BRDAdmin&&BRDAdmin.refresh();return}ADM=true;box.textContent='…';try{await READY}catch(e){}
-const sc=document.createElement('script');sc.src='admin.js?v=1';sc.onload=()=>BRDAdmin.mount(box,{DB,esc,BIKES:()=>BIKES,reload:initData,demo:DEMO});sc.onerror=()=>{box.textContent='admin.js'};document.body.append(sc)}
+const sc=document.createElement('script');sc.src='admin.js?v=2';sc.onload=()=>BRDAdmin.mount(box,{DB,esc,BIKES:()=>BIKES,reload:initData,demo:DEMO});sc.onerror=()=>{box.textContent='admin.js'};document.body.append(sc)}
 // init dates
 const tm=new Date();tm.setDate(tm.getDate()+1);$('#dStart').value=tm.getFullYear()+'-'+String(tm.getMonth()+1).padStart(2,'0')+'-'+String(tm.getDate()).padStart(2,'0');
 for(let h=9;h<=19;h++)for(const m of['00','30']){if(h===19&&m==='30')continue;const o=document.createElement('option');o.textContent=String(h).padStart(2,'0')+':'+m;if(h===10&&m==='00')o.selected=true;$('#dTime').append(o)}
