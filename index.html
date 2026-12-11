@@ -228,7 +228,7 @@ let L=ls.get('brd-lang')||(navigator.language||'es').slice(0,2);if(!T[L])L='es';
 const S={home:'guardamar',city:'guardamar',days:3,qty:[2,0,0,0,0],seat:false,bags:false,del:true,card:true,wType:-1,wProb:-1,wPick:false};
 const t=k=>T[L][k];
 const icon='<svg viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><circle cx="26" cy="46" r="20"/><circle cx="94" cy="46" r="20"/><path d="M26 46l22-26h30l16 26M48 20l12 26 18-26M44 12h12M74 12h10"/></svg>';
-const safeImg=u=>typeof u==='string'&&/^\/_blob\/[A-Za-z0-9_-]+$/.test(u)?u:'';
+const safeImg=u=>typeof u==='string'&&(/^\/_blob\/[A-Za-z0-9_-]+$/.test(u)||(DEMO&&/^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(u)))?u:'';
 const pic=(b,cls)=>{const u=safeImg(b.photo);return u?`<img src="${u}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">`:icon};
 const tx=(o)=>o&&typeof o==='object'?(o[L]||o.es||''):String(o??'');
 function price(i,d){return +BIKES[i].p[Math.min(d,6)-1]||0}
@@ -288,10 +288,32 @@ if(h==='taller'){$('#shopForm').hidden=false;$('#shopDone').hidden=true;scrollTo
 if(h==='admin')openAdmin();
 if(h==='inicio'||h==='privacidad')scrollTo(0,0);if(h==='inicio-faq')$('#inicio-faq').scrollIntoView();AN.view(m?'reservar-'+m[1]:h)}
 // ---------- data ----------
+// ---------- demo mode (outside claude.ai): local browser storage ----------
+let DEMO=false;
+function demoClaude(){DEMO=true;const K='brd-demo-db';let store={};try{store=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(store))}catch(e){}};let n=0;const nid=()=>'d'+Date.now().toString(36)+(n++);
+const snap=(p,d)=>({id:p.split('/').pop(),exists:d!==undefined,data:()=>d?JSON.parse(JSON.stringify(d)):undefined,metadata:{fromCache:false}});
+const ref=p=>({id:p.split('/').pop(),path:p,get:async()=>snap(p,store[p]),set:async d=>{store[p]=JSON.parse(JSON.stringify(d));save()},update:async d=>{if(!store[p])throw{code:'invalid_argument'};Object.assign(store[p],JSON.parse(JSON.stringify(d)));save()},delete:async()=>{delete store[p];save()}});
+const q=(col,f=[],ob=null,lim=1000)=>({where:(a,o,v)=>q(col,[...f,[a,o,v]],ob,lim),orderBy:(a,d='asc')=>q(col,f,[a,d],lim),limit:l=>q(col,f,ob,l),doc:i=>ref(col+'/'+(i||nid())),add:async d=>{const r=ref(col+'/'+nid());await r.set(d);return r},
+get:async()=>{const depth=col.split('/').length+1;let ds=Object.keys(store).filter(k=>k.startsWith(col+'/')&&k.split('/').length===depth).map(k=>[k,store[k]]);ds=ds.filter(([k,d])=>f.every(([a,o,v])=>o==='=='?d[a]===v:true));
+if(ob)ds.sort((x,y)=>{const a=x[1][ob[0]],b=y[1][ob[0]];return(a>b?1:a<b?-1:0)*(ob[1]==='desc'?-1:1)});ds=ds.slice(0,lim).map(([k,d])=>snap(k,d));return{docs:ds,size:ds.length,empty:!ds.length,metadata:{fromCache:false}}}});
+if(!store['bikes/city']){BIKES.forEach((b,i)=>{store['bikes/'+b.id]={name:b.name,spec:b.spec,p:b.p,dep:b.dep,min:b.min,order:i+1,active:true,photo:''}});
+[['Pinchazo / cámara','Flat / tube','Прокол / камера'],['Frenos','Brakes','Тормоза'],['Batería','Battery','Батарея'],['Revisión completa','Full service','Полное ТО']].forEach((r,i)=>store['repairs/r'+i]={name:{es:r[0],en:r[1],ru:r[2]},from:0,order:i+1,active:true});
+store['site/settings']={phone:'+34 685 84 77 22',wa:'34685847722',addr:'Calle Molivent 5, 03140 Guardamar del Segura',del1:0,cancel:48};
+const D=864e5,now=Date.now(),dd=t=>new Date(t).toLocaleDateString('sv');
+const ex=(k,city,days,items,tot,dep,st,adv,ds,ago,pay)=>({id:'demo'+k,ts:now-ago*D,day:dd(now-ago*D),city,start:dd(now+(3-ago)*D),time:'10:00',days,items,extras:{seat:false,bags:false,sum:0},delivery:city!=='guardamar',addr:city!=='guardamar'?'Hotel (пример)':'',name:'Пример клиента '+k,phone:'+34 600 000 00'+k,lang:['es','en','ru'][k%3],pay,total:tot,deposit:dep,depHow:days<=5?'card':'cash',advance:adv,depStatus:ds,status:st,note:'Демо-данные'});
+store['orders/demo']={list:[ex(1,'guardamar',3,[{id:'city',name:'City Bike',q:2,sum:90}],90,60,'ok',90,'held',1,'card'),ex(2,'alicante',7,[{id:'ebike',name:'E-Bike',q:2,sum:280}],280,100,'new',0,'pending',0,'shop'),ex(3,'benidorm',2,[{id:'trek',name:'Trekking Bike',q:3,sum:135}],135,90,'back',135,'returned',4,'card')],last:now};
+store['rreq/demo']={list:[{id:'demor1',ts:now-2*D,day:dd(now-2*D),type:'E-bike',problem:'Batería',pickup:true,name:'Пример клиента 4',phone:'+34 600 000 004',lang:'es',photos:1,status:'new',price:0,note:'Демо-данные'}],last:now};
+const ses=[];const devs=['mobile','mobile','desktop','tablet','mobile'],srcs=[{type:'search',name:'Google'},{type:'social',name:'Instagram'},{type:'direct',name:'—'},{type:'msg',name:'WhatsApp'},{type:'search',name:'Google'}];
+for(let i=0;i<24;i++){const t=now-(i%7)*D-i*3600e3,v=i%5;ses.push({sid:'demo'+i,did:'dv'+(i%9),start:t,last:t+120e3,day:dd(t),dev:devs[v],os:devs[v]==='desktop'?'Windows':i%2?'iOS':'Android',br:i%2?'Safari':'Chrome',lang:['es','en','ru'][i%3],tz:'Europe/Madrid',w:390,h:844,src:srcs[v],pages:i%3?['inicio','reservar-guardamar']:['inicio'],clicks:{'город: alicante':1,'Reservar':i%2},scroll:{inicio:40+i%5*12},book:i%8===0?1:0,dur:60+i*7})}
+store['visits/demo']={sessions:ses,last:now};save()}
+const db={collection:q,doc:ref};
+const assets={upload:async b=>({id:'local',url:await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)})})};
+return{use:async n=>n==='db'?db:n==='user'?{id:async()=>'demo-'+(ls.get('brd-did')||'me'),canEdit:async()=>true}:n==='assets'?assets:null}}
 let DB=null,UID=null;
 const demoOK=x=>!x||x.message==='nodb'||x.code==='invalid_argument'||x.code==='not_granted'||x.code==='revoked';
 const clean=(v,n)=>String(v||'').replace(/[\u0000-\u001f]/g,' ').trim().slice(0,n);
-async function initData(){if(!window.claude||!claude.use)return;try{DB=await claude.use('db')}catch(e){DB=null}if(!DB)return;try{const u=await claude.use('user');UID=u?await u.id():null}catch(e){UID=null}
+async function initData(){if(!window.claude||!claude.use){window.claude=demoClaude();const dn={es:'datos solo en tu navegador',en:'data stays in your browser',ru:'данные только в вашем браузере'};Object.keys(T).forEach(k=>{T[k].demo+=' · '+dn[k]});applyLang()}try{DB=await claude.use('db')}catch(e){DB=null}if(!DB)return;try{const u=await claude.use('user');UID=u?await u.id():null}catch(e){UID=null}
 try{const [bs,rs,st,sl]=await Promise.all([DB.collection('bikes').orderBy('order').get(),DB.collection('repairs').orderBy('order').get(),DB.doc('site/settings').get(),DB.collection('sale').where('active','==',true).limit(50).get()]);SALE=sl.docs.map(d=>({...d.data(),id:d.id}));
 const nb=bs.docs.map(d=>({...d.data(),id:d.id})).filter(b=>b.active!==false&&Array.isArray(b.p)&&b.p.length===6);
 if(nb.length){BIKES=nb;S.qty=BIKES.map((b,i)=>i===0?2:0)}
@@ -321,8 +343,8 @@ return{start,view,click,scroll,booked,flush}})();
 addEventListener('scroll',()=>AN.scroll(),{passive:true});
 function consent(v){ls.set('brd-consent',v);$('#ck').hidden=true;if(v==='yes')AN.start()}
 // ---------- admin ----------
-let ADM=false;function openAdmin(){const box=$('#adm');if(ADM){window.BRDAdmin&&BRDAdmin.refresh();return}ADM=true;box.textContent='…';
-const sc=document.createElement('script');sc.src='admin.js?v=1';sc.onload=()=>BRDAdmin.mount(box,{DB,esc,BIKES:()=>BIKES,reload:initData});sc.onerror=()=>{box.textContent='admin.js'};document.body.append(sc)}
+let ADM=false,READY=null;async function openAdmin(){const box=$('#adm');if(ADM){window.BRDAdmin&&BRDAdmin.refresh();return}ADM=true;box.textContent='…';try{await READY}catch(e){}
+const sc=document.createElement('script');sc.src='admin.js?v=1';sc.onload=()=>BRDAdmin.mount(box,{DB,esc,BIKES:()=>BIKES,reload:initData,demo:DEMO});sc.onerror=()=>{box.textContent='admin.js'};document.body.append(sc)}
 // init dates
 const tm=new Date();tm.setDate(tm.getDate()+1);$('#dStart').value=tm.getFullYear()+'-'+String(tm.getMonth()+1).padStart(2,'0')+'-'+String(tm.getDate()).padStart(2,'0');
 for(let h=9;h<=19;h++)for(const m of['00','30']){if(h===19&&m==='30')continue;const o=document.createElement('option');o.textContent=String(h).padStart(2,'0')+':'+m;if(h===10&&m==='00')o.selected=true;$('#dTime').append(o)}
@@ -364,7 +386,7 @@ try{try{await save('rreq',rq)}catch(x){if(!demoOK(x))throw x}$('#wErr').textCont
 $('#wFiles').addEventListener('change',e=>{$('#thumbs').innerHTML='';[...e.target.files].slice(0,3).forEach(f=>{const im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt='';im.style.cssText='width:84px;height:84px;object-fit:cover;border-radius:10px';$('#thumbs').append(im)})});
 addEventListener('resize',()=>{if(phone()!==wasPhone){deck('#deckH','h');deck('#deckB','b')}});
 if(!ls.get('brd-consent'))$('#ck').hidden=false;
-addEventListener('hashchange',route);applyLang();route();deckRO.observe($('#deckH'));deckRO.observe($('#deckB'));initData();
+addEventListener('hashchange',route);applyLang();READY=initData();route();deckRO.observe($('#deckH'));deckRO.observe($('#deckB'));
 }
 </script>
 </body>

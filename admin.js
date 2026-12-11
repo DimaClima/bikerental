@@ -124,7 +124,7 @@ window.BRDAdmin = (() => {
     <div class="row2"><button class="b" data-act="addRP">+ Добавить услугу</button></div>`
   }
 
-  function photoBox(p, kind, id) { const u = typeof p === 'string' && /^\/_blob\/[A-Za-z0-9_-]+$/.test(p) ? p : ''; return `<div class="ph2" style="${u ? `background-image:url(${u})` : ''}">${u ? '' : 'Нет фото'}</div><label class="b g" style="display:inline-flex;align-items:center;justify-content:center;flex-direction:row;color:var(--ink);font-size:15px">Загрузить фото<input type="file" accept="image/*" data-up="${kind}:${esc(id)}" style="display:none"></label>` }
+  function photoBox(p, kind, id) { const u = typeof p === 'string' && (/^\/_blob\/[A-Za-z0-9_-]+$/.test(p) || /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(p)) ? p : ''; return `<div class="ph2" style="${u ? `background-image:url(${u})` : ''}">${u ? '' : 'Нет фото'}</div><label class="b g" style="display:inline-flex;align-items:center;justify-content:center;flex-direction:row;color:var(--ink);font-size:15px">Загрузить фото<input type="file" accept="image/*" data-up="${kind}:${esc(id)}" style="display:none"></label>` }
   function bikes() {
     return `<p class="mut" style="margin-top:0">Фото автоматически обрезается до 4:3 и уменьшается до 1200×900, сайт показывает его в карточке и в брони. Цены — за 1–6 дней; 7-й день бесплатный.</p>
     <div class="list">${BK.map(b => `<div class="card" data-b="${esc(b.id)}">${photoBox(b.photo, 'bike', b.id)}
@@ -153,7 +153,7 @@ window.BRDAdmin = (() => {
 
   function render() {
     const tabs = [['sum', 'Сводка'], ['ord', 'Заказы' + (ORD.filter(o => o.status === 'new').length ? ' · ' + ORD.filter(o => o.status === 'new').length : '')], ['rep', 'Ремонт' + (RRQ.filter(x => x.status === 'new').length ? ' · ' + RRQ.filter(x => x.status === 'new').length : '')], ['bk', 'Техника и цены'], ['sale', 'Продажа'], ['set', 'Настройки']];
-    root.innerHTML = `<style>${css}</style><div class="ad"><div class="top"><h1>Кабинет</h1><button class="b g" data-act="reload" style="margin-left:auto">Обновить</button><a class="b g" href="#inicio" style="text-decoration:none">На сайт</a></div>
+    root.innerHTML = `<style>${css}</style><div class="ad">${ctx.demo ? '<p class="note" style="margin:0 0 12px">Демо-кабинет: данные хранятся только в вашем браузере, примеры заказов и статистики придуманы для показа. Ваши брони с этого устройства тоже появятся здесь.</p>' : ''}<div class="top"><h1>Кабинет</h1><button class="b g" data-act="reload" style="margin-left:auto">Обновить</button><a class="b g" href="#inicio" style="text-decoration:none">На сайт</a></div>
     <div class="tabs2" role="tablist">${tabs.map(([k, l]) => `<button data-tab="${k}" aria-pressed="${TAB === k}">${esc(l)}</button>`).join('')}</div>
     <div id="aBody">${({ sum, ord: orders, rep: repairs, bk: bikes, sale, set: settings })[TAB]()}</div></div>`;
   }
